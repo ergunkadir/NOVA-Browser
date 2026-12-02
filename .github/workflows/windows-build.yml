@@ -1,0 +1,59 @@
+name: Build NOVA Browser for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract NOVA source package
+        shell: pwsh
+        run: |
+          $archive = "NOVA_Browser_GitHub_Windows_Build.zip"
+          if (!(Test-Path $archive)) {
+            throw "Upload NOVA_Browser_GitHub_Windows_Build.zip to the repository root, then push again."
+          }
+          Expand-Archive -Path $archive -DestinationPath "package" -Force
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore package/NovaBrowser/NovaBrowser.csproj
+
+      - name: Publish self-contained Windows x64 app
+        run: >
+          dotnet publish package/NovaBrowser/NovaBrowser.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output artifacts/NOVA-Browser
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:IncludeAllContentForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+
+      - name: Create distributable ZIP
+        shell: pwsh
+        run: Compress-Archive -Path 'artifacts/NOVA-Browser/*' -DestinationPath 'artifacts/NOVA-Browser-Windows-x64.zip' -Force
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Browser-Windows-x64
+          path: artifacts/NOVA-Browser-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
