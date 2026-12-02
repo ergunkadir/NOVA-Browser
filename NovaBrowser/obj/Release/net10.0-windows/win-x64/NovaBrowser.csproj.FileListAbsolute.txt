@@ -1,0 +1,5 @@
+E:\Downloads\NovaBrowser\obj\Release\net10.0-windows\win-x64\NovaBrowser.csproj.AssemblyReference.cache
+E:\Downloads\NovaBrowser\obj\Release\net10.0-windows\win-x64\NovaBrowser.GeneratedMSBuildEditorConfig.editorconfig
+E:\Downloads\NovaBrowser\obj\Release\net10.0-windows\win-x64\NovaBrowser.AssemblyInfoInputs.cache
+E:\Downloads\NovaBrowser\obj\Release\net10.0-windows\win-x64\NovaBrowser.AssemblyInfo.cs
+E:\Downloads\NovaBrowser\obj\Release\net10.0-windows\win-x64\NovaBrowser.csproj.CoreCompileInputs.cache
